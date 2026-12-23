@@ -22,8 +22,7 @@ APP_DIR = Path("/tmp/mstudio")
 APP_DIR.mkdir(parents=True, exist_ok=True)
 
 MAX_UPLOAD_MB = 30
-MODEL = os.getenv("DEMUCS_MODEL", "mdx_q")
-
+MODEL = os.getenv("DEMUCS_MODEL", "mdx")
 app = FastAPI(
     title="M Studio Audio Separation API",
     version="0.3.0"
