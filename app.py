@@ -10,28 +10,38 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from starlette.background import BackgroundTask
 
-APP_DIR = Path(os.getenv("MSTUDIO_WORKDIR", "/tmp/mstudio"))
+# Limitar o uso de processamento
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+
+import torch
+torch.set_num_threads(1)
+
+APP_DIR = Path("/tmp/mstudio")
 APP_DIR.mkdir(parents=True, exist_ok=True)
 
-MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "100"))
-MODEL = os.getenv("DEMUCS_MODEL", "htdemucs_6s")
+MAX_UPLOAD_MB = 30
+MODEL = os.getenv("DEMUCS_MODEL", "mdx_q")
 
 app = FastAPI(
     title="M Studio Audio Separation API",
-    version="0.2.0"
+    version="0.3.0"
 )
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
     allow_credentials=False,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 @app.get("/")
 def home():
     return {"service": "M Studio", "status": "online"}
+
 
 @app.get("/health")
 def health():
@@ -41,21 +51,19 @@ def health():
         "model": MODEL
     }
 
+
 @app.post("/separate")
 async def separate_audio(file: UploadFile = File(...)):
-
     if not file.filename:
         raise HTTPException(400, "Arquivo sem nome.")
 
     suffix = Path(file.filename).suffix.lower()
-
     allowed = {".mp3", ".wav", ".flac", ".m4a", ".ogg"}
 
     if suffix not in allowed:
-        raise HTTPException(415, "Formato não suportado.")
+        raise HTTPException(415, "Formato de áudio não suportado.")
 
-    job_id = uuid.uuid4().hex
-    job_dir = APP_DIR / job_id
+    job_dir = APP_DIR / uuid.uuid4().hex
     job_dir.mkdir(parents=True, exist_ok=True)
 
     input_path = job_dir / f"audio{suffix}"
@@ -66,8 +74,7 @@ async def separate_audio(file: UploadFile = File(...)):
 
         with input_path.open("wb") as out:
             while True:
-                chunk = await file.read(1024 * 1024)
-
+                chunk = await file.read(1024 * 256)
                 if not chunk:
                     break
 
@@ -76,21 +83,20 @@ async def separate_audio(file: UploadFile = File(...)):
                 if size > MAX_UPLOAD_MB * 1024 * 1024:
                     raise HTTPException(
                         413,
-                        f"Arquivo excede {MAX_UPLOAD_MB} MB."
+                        "Arquivo maior que 30 MB."
                     )
 
                 out.write(chunk)
 
         command = [
-            "python",
-            "-m", "demucs",
+            "python", "-m", "demucs",
             "-n", MODEL,
             "--device", "cpu",
             "--segment", "3",
             "--shifts", "1",
             "--overlap", "0.1",
             "--out", str(output_dir),
-            str(input_path),
+            str(input_path)
         ]
 
         result = subprocess.run(
@@ -102,7 +108,7 @@ async def separate_audio(file: UploadFile = File(...)):
 
         if result.returncode != 0:
             raise RuntimeError(
-                (result.stderr or result.stdout or "Erro no Demucs")[-3000:]
+                (result.stderr or result.stdout or "Erro no Demucs")[-2000:]
             )
 
         stem_folder = output_dir / MODEL / input_path.stem
@@ -135,7 +141,7 @@ async def separate_audio(file: UploadFile = File(...)):
 
     except subprocess.TimeoutExpired:
         shutil.rmtree(job_dir, ignore_errors=True)
-        raise HTTPException(504, "Tempo limite de processamento excedido.")
+        raise HTTPException(504, "Tempo de processamento excedido.")
 
     except Exception as exc:
         shutil.rmtree(job_dir, ignore_errors=True)
