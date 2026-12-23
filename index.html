@@ -1,63 +1,300 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090d16"><link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<link rel="manifest" href="manifest.webmanifest">
 <title>M Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#090d16;--panel:#111827;--panel2:#172235;--line:#26354c;--text:#f4f7fb;--muted:#9aa9bd;--accent:#8b5cf6;--cyan:#22d3ee}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#252052 0,transparent 34%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% -10%,#252052 0,transparent 34%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 header{padding:18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;background:#090d16ed;backdrop-filter:blur(14px);z-index:3;border-bottom:1px solid #1c2940}
-.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#a78bfa,#5b21b6);display:grid;place-items:center;font-size:25px;font-weight:900;box-shadow:0 8px 28px #7c3aed44}.brand{font-weight:800;font-size:20px}.sub{color:var(--muted);font-size:11px;letter-spacing:1.8px}
-main{max-width:760px;margin:auto;padding:20px 16px 105px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:27px;line-height:1.15;margin:8px 0}.intro{color:var(--muted);line-height:1.5;margin:0 0 20px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#a78bfa,#5b21b6);display:grid;place-items:center;font-size:25px;font-weight:900;box-shadow:0 8px 28px #7c3aed44}
+.brand{font-weight:800;font-size:20px}
+.sub{color:var(--muted);font-size:11px;letter-spacing:1.8px}
+main{max-width:760px;margin:auto;padding:20px 16px 105px}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:27px;line-height:1.15;margin:8px 0}
+.intro{color:var(--muted);line-height:1.5;margin:0 0 20px}
 .card{background:linear-gradient(160deg,#151f31,#101725);border:1px solid var(--line);border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 12px 34px #0002}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 13px}.sectionhead h2{font-size:17px;margin:0}.pill{font-size:11px;padding:5px 9px;border-radius:99px;background:#25314a;color:#c4b5fd}
-.upload{border:1.5px dashed #566487;border-radius:16px;padding:22px 14px;text-align:center;background:#0b1220}.music{font-size:35px}.upload strong{display:block;font-size:16px;margin:7px 0}.muted{color:var(--muted);font-size:13px}
-button,.filelabel{border:0;border-radius:12px;padding:11px 14px;font-weight:750;font-size:13px;cursor:pointer}.primary{background:linear-gradient(100deg,#8b5cf6,#6d28d9);color:white;width:100%;margin-top:13px}.secondary{background:#202d43;color:#e8eef9;border:1px solid #344661}button:disabled{opacity:.45;cursor:not-allowed}
-input[type=file]{display:none}.filename{margin-top:12px;color:#dbeafe;overflow-wrap:anywhere}audio{width:100%;margin-top:13px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 13px}
+.sectionhead h2{font-size:17px;margin:0}
+.pill{font-size:11px;padding:5px 9px;border-radius:99px;background:#25314a;color:#c4b5fd}
+.upload{border:1.5px dashed #566487;border-radius:16px;padding:22px 14px;text-align:center;background:#0b1220}
+.music{font-size:35px}
+.upload strong{display:block;font-size:16px;margin:7px 0}
+.muted{color:var(--muted);font-size:13px}
+button,.filelabel{border:0;border-radius:12px;padding:11px 14px;font-weight:750;font-size:13px;cursor:pointer}
+.primary{background:linear-gradient(100deg,#8b5cf6,#6d28d9);color:white;width:100%;margin-top:13px}
+.secondary{background:#202d43;color:#e8eef9;border:1px solid #344661}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=file]{display:none}
+.filename{margin-top:12px;color:#dbeafe;overflow-wrap:anywhere}
+audio{width:100%;margin-top:13px}
 .notice{font-size:13px;color:#cbd5e1;line-height:1.5;background:#172235;border:1px solid #344661;border-radius:14px;padding:12px}
-.track{padding:13px 0;border-bottom:1px solid #26354c}.track:last-child{border:0}.tracktop{display:flex;align-items:center;gap:10px}.trackicon{width:37px;height:37px;border-radius:11px;background:#202d43;display:grid;place-items:center;font-size:17px}.trackinfo{flex:1;min-width:0}.trackname{font-weight:750}.trackdesc{font-size:11px;color:var(--muted)}.trackactions{display:flex;gap:6px}.mini{padding:8px 10px;background:#202d43;color:#cbd5e1;border:1px solid #344661}.mini.active{background:#6d28d9;color:white;border-color:#8b5cf6}
-.volume{display:flex;align-items:center;gap:10px;margin:12px 2px 0 47px}.volume input{flex:1;accent-color:#a78bfa}.volume output{font-size:12px;color:#c4b5fd;width:37px;text-align:right;font-variant-numeric:tabular-nums}
-.transport{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}.transport button{min-width:48px}.play{width:58px;height:48px;border-radius:15px;font-size:18px}
+.track{padding:13px 0;border-bottom:1px solid #26354c}
+.track:last-child{border:0}
+.tracktop{display:flex;align-items:center;gap:10px}
+.trackicon{width:37px;height:37px;border-radius:11px;background:#202d43;display:grid;place-items:center;font-size:17px}
+.trackinfo{flex:1;min-width:0}
+.trackname{font-weight:750}
+.trackdesc{font-size:11px;color:var(--muted)}
+.trackactions{display:flex;gap:6px}
+.mini{padding:8px 10px;background:#202d43;color:#cbd5e1;border:1px solid #344661}
+.mini.active{background:#6d28d9;color:white;border-color:#8b5cf6}
+.volume{display:flex;align-items:center;gap:10px;margin:12px 2px 0 47px}
+.volume input{flex:1;accent-color:#a78bfa}
+.volume output{font-size:12px;color:#c4b5fd;width:37px;text-align:right;font-variant-numeric:tabular-nums}
+.transport{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.transport button{min-width:48px}
+.play{width:58px;height:48px;border-radius:15px;font-size:18px}
 input[type=url]{width:100%;background:#0b1220;color:white;border:1px solid #344661;border-radius:12px;padding:13px;margin-top:8px;font:inherit}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0c1220f2;border-top:1px solid #26354c;display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(15px);z-index:4}nav button{background:transparent;color:var(--muted);padding:8px 12px;font-size:12px}nav button.active{color:#c4b5fd}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0c1220f2;border-top:1px solid #26354c;display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(15px);z-index:4}
+nav button{background:transparent;color:var(--muted);padding:8px 12px;font-size:12px}
+nav button.active{color:#c4b5fd}
 footer{text-align:center;color:#64748b;font-size:11px;margin-top:25px}
-</style></head>
+</style>
+</head>
 <body>
-<header><div class="logo">M</div><div><div class="brand">M STUDIO</div><div class="sub">MUSIC WORKSPACE</div></div></header>
+<header>
+<div class="logo">M</div>
+<div>
+<div class="brand">M STUDIO</div>
+<div class="sub">MUSIC WORKSPACE</div>
+</div>
+</header>
+
 <main>
-<div class="eyebrow">Seu estúdio no celular</div><h1>Separe. Ouça. Crie.</h1><p class="intro">Prepare suas músicas e organize sua produção em um só lugar.</p>
+<div class="eyebrow">Seu estúdio no celular</div>
+<h1>Separe. Ouça. Crie.</h1>
+<p class="intro">Prepare suas músicas e organize sua produção em um só lugar.</p>
+
 <section class="card" id="inicio">
-<div class="sectionhead"><h2>Nova sessão</h2><span class="pill">ÁUDIO</span></div>
-<div class="upload"><div class="music">♫</div><strong>Escolha uma música</strong><div class="muted">Selecione um arquivo de áudio no seu celular</div>
-<label class="filelabel secondary" for="audioFile" style="display:inline-block;margin-top:14px">Selecionar arquivo</label><input id="audioFile" type="file" accept="audio/*"><div class="filename" id="filename">Nenhum arquivo selecionado</div></div>
+<div class="sectionhead">
+<h2>Nova sessão</h2>
+<span class="pill">ÁUDIO</span>
+</div>
+<div class="upload">
+<div class="music">♫</div>
+<strong>Escolha uma música</strong>
+<div class="muted">Selecione um arquivo de áudio no seu celular</div>
+<label class="filelabel secondary" for="audioFile" style="display:inline-block;margin-top:14px">Selecionar arquivo</label>
+<input id="audioFile" type="file" accept="audio/*">
+<div class="filename" id="filename">Nenhum arquivo selecionado</div>
+</div>
 <audio id="preview" controls style="display:none"></audio>
-<button class="primary" id="separate" disabled>Preparar separação por IA</button><p class="muted" id="status" aria-live="polite">Selecione um áudio para habilitar a preparação.</p>
+<button class="primary" id="separate" disabled>Separar música com IA</button>
+<p class="muted" id="status" aria-live="polite">Selecione um áudio para começar.</p>
 </section>
+
 <section class="card" id="mixer">
-<div class="sectionhead"><h2>Mixer</h2><span class="pill">PRÉVIA DE CONTROLES</span></div>
-<div class="notice">Os controles abaixo demonstram o mixer. As faixas ainda não são stems reais: a separação por IA será conectada quando o servidor estiver disponível.</div>
-<div class="transport"><button class="secondary" id="rewind" aria-label="Voltar ao início">↺</button><button class="primary play" id="play" disabled aria-label="Reproduzir">▶</button><button class="secondary" id="stop" disabled aria-label="Parar">■</button></div>
+<div class="sectionhead">
+<h2>Mixer</h2>
+<span class="pill">FAIXAS</span>
+</div>
+<div class="notice" id="mixerNotice">As faixas separadas aparecerão aqui depois que o processamento for concluído. Os controles de mixer serão ativados para os arquivos gerados.</div>
+<div class="transport">
+<button class="secondary" id="rewind" aria-label="Voltar ao início">↺</button>
+<button class="primary play" id="play" disabled aria-label="Reproduzir">▶</button>
+<button class="secondary" id="stop" disabled aria-label="Parar">■</button>
+</div>
 <div id="tracks"></div>
 </section>
-<section class="card" id="ajustes"><div class="sectionhead"><h2>Conexão com IA</h2><span class="pill">EM PREPARAÇÃO</span></div>
-<div class="notice">O servidor de separação ainda não está publicado. Esta versão não envia seu áudio para nenhum servidor e não realiza separação.</div>
-<label class="muted" for="apiUrl" style="display:block;margin-top:14px">Endereço do servidor (configuração futura)</label><input id="apiUrl" type="url" placeholder="https://seu-servidor.example"></section>
-<footer>M Studio • Protótipo Android v0.4 • Projeto em desenvolvimento</footer>
+
+<section class="card" id="ajustes">
+<div class="sectionhead">
+<h2>Conexão com IA</h2>
+<span class="pill">SERVIDOR</span>
+</div>
+<div class="notice">Servidor configurado: M Studio AI. O processamento depende da disponibilidade do servidor e dos recursos de memória disponíveis.</div>
+<label class="muted" for="apiUrl" style="display:block;margin-top:14px">Endereço do servidor</label>
+<input id="apiUrl" type="url" value="https://m-studio-ai.onrender.com">
+</section>
+
+<footer>M Studio • Protótipo Android • Projeto em desenvolvimento</footer>
 </main>
-<nav><button class="active" onclick="document.getElementById('inicio').scrollIntoView({behavior:'smooth'})">⌂ Início</button><button onclick="document.getElementById('mixer').scrollIntoView({behavior:'smooth'})">♫ Mixer</button><button onclick="document.getElementById('ajustes').scrollIntoView({behavior:'smooth'})">⚙ Ajustes</button></nav>
+
+<nav>
+<button class="active" onclick="document.getElementById('inicio').scrollIntoView({behavior:'smooth'})">⌂ Início</button>
+<button onclick="document.getElementById('mixer').scrollIntoView({behavior:'smooth'})">♫ Mixer</button>
+<button onclick="document.getElementById('ajustes').scrollIntoView({behavior:'smooth'})">⚙ Ajustes</button>
+</nav>
+
 <script>
-const definitions=[['🎤','Vocals','Voz principal e vocais'],['🥁','Drums','Bateria e percussão'],['🎸','Bass','Linha de baixo'],['🎸','Guitar','Guitarras'],['🎹','Piano','Piano e teclados'],['🎼','Other','Outros instrumentos']];
-const tracks=document.getElementById('tracks');
-definitions.forEach((t,i)=>{const el=document.createElement('div');el.className='track';el.innerHTML=`<div class="tracktop"><div class="trackicon">${t[0]}</div><div class="trackinfo"><div class="trackname">${t[1]}</div><div class="trackdesc">${t[2]}</div></div><div class="trackactions"><button class="mini solo" type="button">Solo</button><button class="mini mute" type="button">Mute</button></div></div><div class="volume"><span class="muted">VOL</span><input aria-label="Volume ${t[1]}" type="range" min="0" max="100" value="80"><output>80%</output></div>`;
-const slider=el.querySelector('input');const output=el.querySelector('output');slider.addEventListener('input',()=>output.value=slider.value+'%');
-el.querySelector('.solo').addEventListener('click',e=>{const active=e.currentTarget.classList.toggle('active');e.currentTarget.setAttribute('aria-pressed',active?'true':'false');});
-el.querySelector('.mute').addEventListener('click',e=>{const active=e.currentTarget.classList.toggle('active');e.currentTarget.setAttribute('aria-pressed',active?'true':'false');});
-tracks.appendChild(el);});
-const fileInput=document.getElementById('audioFile'),preview=document.getElementById('preview'),filename=document.getElementById('filename'),separate=document.getElementById('separate'),status=document.getElementById('status'),play=document.getElementById('play'),stop=document.getElementById('stop'),rewind=document.getElementById('rewind');let currentUrl=null;
-fileInput.addEventListener('change',()=>{const file=fileInput.files&&fileInput.files[0];if(!file)return;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(file);preview.src=currentUrl;preview.style.display='block';filename.textContent=file.name+' • '+(file.size/1048576).toFixed(1)+' MB';separate.disabled=false;play.disabled=false;stop.disabled=false;status.textContent='Áudio carregado. A separação por IA será ativada após a publicação do servidor.';});
-play.addEventListener('click',()=>{if(preview.paused){preview.play();play.textContent='Ⅱ';}else{preview.pause();play.textContent='▶';}});
-stop.addEventListener('click',()=>{preview.pause();preview.currentTime=0;play.textContent='▶';});rewind.addEventListener('click',()=>{preview.currentTime=0;});
-preview.addEventListener('ended',()=>play.textContent='▶');separate.addEventListener('click',()=>status.textContent='A separação ainda não está disponível: o servidor de IA precisa ser publicado e conectado.');
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
-</script></body></html>
+const definitions = [
+['🎤','Vocals','Voz principal e vocais'],
+['🥁','Drums','Bateria e percussão'],
+['🎸','Bass','Linha de baixo'],
+['🎸','Guitar','Guitarras'],
+['🎹','Piano','Piano e teclados'],
+['🎼','Other','Outros instrumentos']
+];
+
+const tracks = document.getElementById('tracks');
+const fileInput = document.getElementById('audioFile');
+const preview = document.getElementById('preview');
+const filename = document.getElementById('filename');
+const separate = document.getElementById('separate');
+const status = document.getElementById('status');
+const play = document.getElementById('play');
+const stop = document.getElementById('stop');
+const rewind = document.getElementById('rewind');
+const apiUrl = document.getElementById('apiUrl');
+
+let currentUrl = null;
+
+definitions.forEach(t => {
+  const el = document.createElement('div');
+  el.className = 'track';
+  el.innerHTML = `
+    <div class="tracktop">
+      <div class="trackicon">${t[0]}</div>
+      <div class="trackinfo">
+        <div class="trackname">${t[1]}</div>
+        <div class="trackdesc">${t[2]}</div>
+      </div>
+      <div class="trackactions">
+        <button class="mini solo" type="button">Solo</button>
+        <button class="mini mute" type="button">Mute</button>
+      </div>
+    </div>
+    <div class="volume">
+      <span class="muted">VOL</span>
+      <input aria-label="Volume ${t[1]}" type="range" min="0" max="100" value="80">
+      <output>80%</output>
+    </div>`;
+
+  const slider = el.querySelector('input');
+  const output = el.querySelector('output');
+
+  slider.addEventListener('input', () => {
+    output.value = slider.value + '%';
+  });
+
+  ['solo','mute'].forEach(cls => {
+    el.querySelector('.' + cls).addEventListener('click', e => {
+      const active = e.currentTarget.classList.toggle('active');
+      e.currentTarget.setAttribute('aria-pressed', String(active));
+    });
+  });
+
+  tracks.appendChild(el);
+});
+
+fileInput.addEventListener('change', () => {
+  const file = fileInput.files && fileInput.files[0];
+  if (!file) return;
+
+  if (currentUrl) URL.revokeObjectURL(currentUrl);
+
+  currentUrl = URL.createObjectURL(file);
+  preview.src = currentUrl;
+  preview.style.display = 'block';
+
+  filename.textContent =
+    file.name + ' • ' + (file.size / 1048576).toFixed(1) + ' MB';
+
+  separate.disabled = false;
+  play.disabled = false;
+  stop.disabled = false;
+
+  status.textContent = 'Áudio carregado. Pronto para enviar ao servidor.';
+});
+
+play.addEventListener('click', () => {
+  if (preview.paused) {
+    preview.play();
+    play.textContent = 'Ⅱ';
+  } else {
+    preview.pause();
+    play.textContent = '▶';
+  }
+});
+
+stop.addEventListener('click', () => {
+  preview.pause();
+  preview.currentTime = 0;
+  play.textContent = '▶';
+});
+
+rewind.addEventListener('click', () => {
+  preview.currentTime = 0;
+});
+
+preview.addEventListener('ended', () => {
+  play.textContent = '▶';
+});
+
+separate.addEventListener('click', async () => {
+  const file = fileInput.files && fileInput.files[0];
+
+  if (!file) {
+    status.textContent = 'Selecione uma música primeiro.';
+    return;
+  }
+
+  if (file.size > 100 * 1024 * 1024) {
+    status.textContent = 'O arquivo ultrapassa o limite de 100 MB.';
+    return;
+  }
+
+  const server = apiUrl.value.trim().replace(/\/+$/, '');
+
+  if (!server) {
+    status.textContent = 'Informe o endereço do servidor.';
+    return;
+  }
+
+  separate.disabled = true;
+  status.textContent = 'Enviando áudio para o servidor...';
+
+  try {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const response = await fetch(server + '/separate', {
+      method: 'POST',
+      body: formData
+    });
+
+    if (!response.ok) {
+      const message = await response.text();
+      throw new Error('Erro ' + response.status + ': ' + message.slice(0, 200));
+    }
+
+    const blob = await response.blob();
+
+    if (!blob.size) {
+      throw new Error('O servidor retornou um arquivo vazio.');
+    }
+
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = downloadUrl;
+    link.download = 'M-Studio-Faixas-Separadas.zip';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(downloadUrl), 60000);
+
+    status.textContent = 'Processamento concluído! Verifique seus downloads.';
+  } catch (error) {
+    console.error(error);
+    status.textContent = 'Falha na separação: ' + error.message +
+      '. Se persistir, será necessário verificar o servidor.';
+  } finally {
+    separate.disabled = false;
+  }
+});
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+}
+</script>
+</body>
+</html>
