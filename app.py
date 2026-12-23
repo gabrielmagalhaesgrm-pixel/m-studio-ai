@@ -39,7 +39,7 @@ async def separate_audio(file: UploadFile = File(...)):
     allowed = {".mp3", ".wav", ".flac", ".m4a", ".ogg"}
     if suffix not in allowed:
         raise HTTPException(status_code=415, detail="Formato não suportado. Envie MP3, WAV, FLAC, M4A ou OGG.")
-
+        
     job_id = uuid.uuid4().hex
     job_dir = APP_DIR / job_id
     job_dir.mkdir(parents=True, exist_ok=True)
