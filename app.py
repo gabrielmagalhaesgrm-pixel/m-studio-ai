@@ -57,13 +57,16 @@ async def separate_audio(file: UploadFile = File(...)):
 
         # CPU mode is broadly compatible with low-cost hosts, but may be slow.
         # GPU hosting can be enabled by changing --device cpu to --device cuda.
-        command = [
+                command = [
             "python", "-m", "demucs",
             "-n", MODEL,
-            "--device", os.getenv("DEMUCS_DEVICE", "cpu"),
+            "--device", "cpu",
+            "--segment", "3",
+            "--shifts", "1",
+            "--overlap", "0.1",
             "--out", str(output_dir),
             str(input_path),
-        ]
+                ]
         result = subprocess.run(command, capture_output=True, text=True, timeout=60 * 60)
         if result.returncode != 0:
             raise RuntimeError((result.stderr or result.stdout or "Falha no Demucs")[-3000:])
