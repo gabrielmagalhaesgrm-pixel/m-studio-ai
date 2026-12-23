@@ -1,14 +1,9 @@
-# M Studio Android — interface v0.3
+# M Studio v0.4 — Mixer demonstrativo
 
-Protótipo web instalável (PWA) para abrir no Android.
+Atualização da interface com controles visuais de volume, Solo, Mute e transporte para pré-visualizar o áudio original.
 
-## Arquivos
-- `index.html`: interface dark, seleção e pré-visualização local de áudio.
-- `manifest.webmanifest`: metadados para instalação.
-- `service-worker.js`: cache básico para abrir a interface após primeira visita.
+## Envio ao GitHub
+Substitua o `index.html`, `manifest.webmanifest` e `service-worker.js` existentes pelos desta versão. Não apague os arquivos do backend. O README_FRONTEND.md pode ser atualizado opcionalmente.
 
-## Importante
-Esta versão **não executa separação por IA**. O botão informa que o servidor ainda precisa ser publicado e conectado. O campo de endereço da API é apenas preparatório.
-
-## Publicação
-Envie os três arquivos para a raiz do repositório GitHub. Para instalar no Android, publique a interface em hospedagem HTTPS compatível e use o menu do navegador > Instalar app / Adicionar à tela inicial.
+## Limitação importante
+Os seis canais do mixer são controles demonstrativos, não stems separados. Solo/Mute/volume ainda não processam stems individuais. O áudio escolhido é pré-visualizado localmente no navegador. A separação real depende de publicar e conectar o backend de IA.

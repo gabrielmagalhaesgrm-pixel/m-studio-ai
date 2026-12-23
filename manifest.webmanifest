@@ -1,7 +1,7 @@
 {
   "name": "M Studio",
   "short_name": "M Studio",
-  "description": "Estúdio musical e preparação para separação de áudio",
+  "description": "Mixer musical e preparação para separação de áudio",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#090d16",
